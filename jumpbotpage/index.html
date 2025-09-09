@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Home Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #faeeda;
+    }
+    header {
+  background-color: #696868;
+  color: white;
+  padding: 15px 20px;
+}
+
+.header-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; /* for responsiveness */
+  position: relative;
+}
+
+.store-name {
+  margin: 0;
+  font-size: 36px;
+  flex: 1;
+  text-align: left;
+}
+
+.store-tagline {
+  margin: 0;
+  font-size: 16px;
+  text-align: center;
+  flex: 2;
+}
+
+    section {
+      padding: 20px;
+    }
+
+    .card-container, .small-card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 60px;
+      justify-content: center;
+    }
+
+    .card, .small-card {
+      background-color: #f7f5f5;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .card:hover, .small-card:hover {
+      transform: scale(1.02);
+    }
+
+    .card img, .small-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .card {
+      flex: 1 1 calc(33% - 40px);
+      max-width: 200px;
+    }
+
+    .small-card {
+      flex: 1 1 calc(20% - 20px);
+      max-width: 160px;
+      text-align: center;
+    }
+
+    .card-content, .small-card p {
+      padding: 5px;
+    }
+
+    .info-list {
+      margin-top: 5px;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .info-list li {
+      margin-bottom: 3px;
+    }
+
+    .footer {
+      background-color: #4e4c4c;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      
+    }
+
+    @media (max-width: 768px) {
+      .card, .small-card {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+    }
+
+    /* Modal for product detail */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 300px;
+      text-align: center;
+    }
+
+    .modal-content h3 {
+      margin-top: 0;
+    }
+
+    .close-btn {
+      margin-top: 10px;
+      background: #615650;
+      color: white;
+      padding: 10px 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    df-messenger {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      --df-messenger-button-titlebar-color: #394374;
+      --df-messenger-chat-background-color: #ffffff;
+      --df-messenger-font-color: #000;
+      --df-messenger-user-message: #cfe9ff;
+      --df-messenger-bot-message: #e0e0e0;
+    }
+
+    /* Resize the chat window */
+    df-messenger::part(chat-window) {
+      width: 300px !important;
+      height: 400px !important;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-line">
+    <h1 class="store-name">Jumpstart</h1>
+    <p class="store-tagline">Welcome to Jumpstart – Your trusted destination for quality products and unbeatable service every day</p>
+</div>
+</header>
+
+
+<!-- <div>
+  <h2>Featured Products</h2>
+  <div class="card-container">
+    <div class="card">
+      <img src="images\pyjamas.jpg" alt="Product 1">
+       <div class="card-content">
+        <h3>Product 1</h3>
+        <ul class="info-list">
+          <li>Info 1</li>
+          <li>Info 2</li>
+          <li>Info 3</li>
+        </ul>
+      </div> 
+    </div>
+    <div class="card">
+      <img src="images\lace dress.jpg" alt="Product 2">
+       <div class="card-content">
+        <h3>Product 2</h3>
+        <ul class="info-list">
+          <li>Detail A</li>
+          <li>Detail B</li>
+        </ul>
+      </div> 
+    </div>
+    <div class="card">
+      <img src="images\blouse.webp" alt="Product 3">
+       <div class="card-content">
+        <h3>Product 3</h3>
+        <ul class="info-list">
+          <li>Spec X</li>
+          <li>Spec Y</li>
+        </ul>
+      </div> 
+    </div>
+  </div>
+</div> -->
+
+<div>
+  <h2 style="text-align: center;color: #261f1f;"> Timeless Elegance in Every Piece</h2>
+  <div class="small-card-container">
+    <div class="small-card">
+      <img src="images\necklace.jpg" alt="Sparking Necklace">
+      <p>Sparking Necklace</p>
+      <p>$29.99</p>
+    </div>
+    <div class="small-card">
+      <img src="images\blacelet.webp" alt="White Diamond Bracelet">
+      <p>White Diamond Bracelet</p>
+      <p>$39.99</p>
+    </div>
+    <div class="small-card">
+      <img src="images\ring.jpg" alt="Double Channel-set diamond ring">
+      <p>Double Channel-set diamond ring</p>
+      <p>$35.99</p>
+    </div>
+    <div class="small-card">
+      <img src="images\earrings.webp" alt="Sterling Silver Drop Earrings">
+      <p>Sterling Silver Drop Earrings</p>
+      <p>$18.99</p>
+    </div>
+    <div class="small-card">
+      <img src="images\locket.webp" alt="Sterling Silver Heart Locket">
+      <P>Sterling Silver Heart Locket</P>
+      <p>$29.99</p>
+    </div>
+        <div class="small-card">
+      <img src="images\hand chain.webp" alt="Water Diamond Hand Chain">
+      <p>Water Diamond Hand Chain</p>
+      <p>$34.99</p>
+    </div>
+  </div>
+</div>
+<br>
+<br>
+
+<div>
+  <h2 style="text-align: center;color: #261f1f;">Fashion Finds You’ll Love – For Him & Her</h2>
+  <div class="card-container">
+    <div class="card" onclick="showDetails('Wool Blend Coat', 'Men Wool blend jacket Stand-Up Collar Windproof coat, Plus Size with Pockets','$59.99')">
+      <img src="images\coat1.webp" alt="Wool Blend Coat">
+      <!-- <div class="card-content">
+        <h3>Product A</h3>
+      </div> -->
+    </div>
+    <div class="card" onclick="showDetails('Faux Leather Jacket', 'The Leather Factory Sword men biker jacket made of genuie lambskin leather','$39.99')">
+      <img src="images\jacket.jpg " alt="Faux Leather Jacket">
+      <!-- <div class="card-content">
+        <h3>Product B</h3>
+      </div> -->
+    </div>
+        <div class="card" onclick="showDetails('Powerblend Fleece Hoodie', 'New Champion Men Powerblend Fleece Hoodie M White','$19.99')">
+      <img src="images\hoodie1.webp" alt="Powerblend Fleece Hoodie">
+      <!-- <div class="card-content">
+        <h3>Product A</h3>
+      </div> -->
+    </div>
+        <div class="card" onclick="showDetails('Cotton T-Shirt', 'Plain T-shirts tops & Tees Stand-up Collar Long Shirt','$18.99')">
+      <img src="images\shirt1.webp" alt="Cotton T-Shirt">
+      <!-- <div class="card-content">
+        <h3>Product A</h3>
+      </div> -->
+    </div>
+        <div class="card" onclick="showDetails('Mens Leather Trousers', 'White leather jeans new pants for men','$29.99')">
+      <img src=" images\pant1.jpg" alt="Mens Leather Trousers">
+      <!-- <div class="card-content">
+        <h3>Product A</h3>
+      </div> -->
+    </div>
+  </div>
+</div>
+<br><br>
+<div>
+  <div class="card-container">
+    <div class="card" onclick="showDetails('Alicia blue satin blouse', 'Alicia blue satin tie front blouse,Long Sleeve Shirt','$45.99')">
+      <img src="images\blouse.webp" alt="Alicia blue satin blouse">
+      <!-- <div class="card-content">
+        <h3>Product A</h3>
+      </div> -->
+    </div>
+    <div class="card" onclick="showDetails('Bridal Shower Dress', 'White Lace Bridal Dress, Long Sleeve Dress','$79.99')">
+      <img src="images\lace dress.jpg" alt="Bridal Shower Dress">
+      <!-- <div class="card-content">
+        <h3>Product B</h3>
+      </div> -->
+    </div>
+        <div class="card" onclick="showDetails('Burgundy Party Dress', 'simple Tea Length Burgundy Party Dress with Sleeves','$73.99')">
+      <img src="images\dress5.webp" alt="Burgundy Party Dress">
+      <!-- <div class="card-content">
+        <h3>Product B</h3>
+      </div> -->
+    </div>
+        <div class="card" onclick="showDetails('Western Crop Top', 'V-neck,Casual Crop Top with Long Sleeve','$69.99')">
+      <img src="images\top.webp " alt="Western Crop Top">
+      <!-- <div class="card-content">
+        <h3>Product B</h3>
+      </div> -->
+    </div>
+        <div class="card" onclick="showDetails('Satin Short Pyjamas', 'Pure Silk Elegant Pyjamas, 2 Piece','$42.99')">
+      <img src="images\pyjamas.jpg" alt="Satin Short Pyjamas">
+      <!-- <div class="card-content">
+        <h3>Product B</h3>
+      </div> -->
+    </div>
+  </div>
+</div>
+<br><br>
+
+<div>
+  <h2 style="text-align: center;color: #261f1f;">Complete the Look with Signature Accessories</h2>
+  <div class="small-card-container">
+    <div class="small-card">
+      <img src="images\purse.jpeg" alt="CEZIRA 4pcs Bag">
+      <p>CEZIRA 4pcs Bag</p>
+      <p>$31.99</p>
+    </div>
+    <div class="small-card">
+      <img src="images\backbag2.jpg" alt="ZHDBD Backpack">
+      <p>ZHDBD Backpack</p>
+      <p>$29.99</p>
+    </div>
+    <div class="small-card">
+      <img src="images\watch.jpg" alt="Ballon Cartier Watch">
+      <p>Ballon Cartier Watch</p>
+      <p>$3299.99</p>
+    </div>
+    <div class="small-card">
+      <img src="images\hat.jpg" alt="Brown ANNABEL Wax Hat">
+      <p>Brown ANNABEL Wax Hat</p>
+      <p>$39.99</p>
+    </div>
+    <div class="small-card">
+      <img src="images\glasses 1.jpg" alt="Versace Unisex Glasses">
+      <p>Versace Unisex Sunglasses</p>
+      <p>$169.99</p>
+    </div>
+        <div class="small-card">
+      <img src="images\scarf.webp" alt="Infinity Scarf">
+      <p>Infinity Scarf</p>
+      <p>$29.99</p>
+    </div>
+  </div>
+</div>
+<br>
+<br>
+
+<div>
+  <h2 style="text-align: center;color: #261f1f;">Find Your Perfect Pair – Men’s & Women’s Footwear</h2>
+  <div class="small-card-container">
+    <div class="small-card">
+      <img src="images\shoes2.jpg" alt="Versace Leather Sneaker">
+      <p>Versace Leather Sneaker</p>
+      <p>$329.99</p>
+    </div>
+    <div class="small-card">
+      <img src="images\heel.jpg" alt="Two Strap High Heels">
+      <P>Two Strap High Heels</P>
+      <p>$79.99</p>
+    </div>
+    <div class="small-card">
+      <img src="images\slipper1.jpg" alt="Chevit Silppers">
+      <p>Chevit Black Silppers</p>
+      <p>$35.99</p>
+    </div>
+    <div class="small-card">
+      <img src="images\slipper3.webp" alt="Damen Warm Slippers">
+      <p>Damen Warm Slippers</p>
+      <p>$19.99</p>
+    </div>
+    <div class="small-card">
+      <img src="images\shoes4.webp" alt="Pointed Heel angle Boots">
+      <p>Pointed Heel angle Boots</p>
+      <p>$149.99</p>
+    </div>
+        <div class="small-card">
+      <img src="images\shoewoman.webp" alt="Damen Ballerina Shoes">
+      <p>Damen Ballerina Shoes</p>
+      <p>$42.99</p>
+    </div>
+  </div>
+</div>
+<br>
+<br>
+
+<div>
+  <h2 style="text-align: center;color: #261f1f;">From Morning Coffee to Evening Candlelight</h2>
+  <div class="small-card-container">
+    <div class="small-card">
+      <img src="images\candle4.jpg" alt="Scented Candles">
+      <p>Scented Candles</p>
+      <p>$15.99</p>
+    </div>
+    <div class="small-card">
+      <img src="images\bottles.jpg" alt="Motivated Bottles">
+      <p>Motivated Bottles</p>
+      <p>$22.99</p>
+    </div>
+    <div class="small-card">
+      <img src="images\mirror1.jpg" alt="Cosmetic Mirror">
+      <p>Cosmetic Mirror</p>
+      <p>$37.99</p>
+    </div>
+    <div class="small-card">
+      <img src="images\glass.jpg" alt="Tero Steps Glass">
+      <p>Tero Steps Glass</p>
+      <p>$8.99</p>
+    </div>
+    <div class="small-card">
+      <img src="images\cup.webp" alt="Luxuary Tea Cup">
+      <p>Luxuary Tea Cup</p>
+      <p>$29.99</p>
+    </div>
+        <div class="small-card">
+      <img src="images\plate2.webp" alt="Lenox 12 pcs Set">
+      <p>Lenox 12 pcs Set</p>
+      <p>$149.99</p>
+    </div>
+  </div>
+</div>
+<br>
+<br>
+
+<div class="footer">
+  <p>&copy; 2025 Jumpstart</p>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3 id="modal-title"></h3>
+    <p id="modal-desc"></p>
+    <p id="modal-price"></p>
+    <button class="close-btn" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+  function showDetails(title, desc,price) {
+    document.getElementById('modal-title').innerText = title;
+    document.getElementById('modal-desc').innerText = desc;
+    document.getElementById('modal-price').innerText = price;
+    document.getElementById('modal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('modal').style.display = 'none';
+  }
+</script>
+  
+  <!-- Load Dialogflow Messenger script -->
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+
+  <!-- Dialogflow Messenger widget -->
+  <df-messenger
+    intent="WELCOME"
+    chat-title="JumpstartBot"
+    agent-id="2fd3e5ea-7a68-4994-ae6c-65e3d588c337"
+    language-code="en"
+  ></df-messenger>
+</body>
+</html>
